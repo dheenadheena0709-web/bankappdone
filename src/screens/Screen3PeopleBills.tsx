@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { BottomNav } from '../components/BottomNav';
-import { PayeeContact } from '../constants/mockData';
+import { PayeeContact, RAJA_GOPAL_PAYEES } from '../constants/mockData';
 import { useBank } from '../context/BankContext';
 import { CORPORATE_PAYEES } from '../constants/corporateData';
 import {
@@ -45,8 +45,32 @@ export const Screen3PeopleBills: React.FC = () => {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [showFreezePopup, setShowFreezePopup] = useState(false);
 
-  // FLOW A: PEOPLE & ACCOUNTS (Empty by default - no pre-seeded payee details)
-  const [payees, setPayees] = useState<PayeeContact[]>([]);
+  const getInitialPayees = (userId?: string | number): PayeeContact[] => {
+    const base = String(userId) === 'user-002' ? RAJA_GOPAL_PAYEES : [];
+    if (typeof window !== 'undefined' && window.localStorage && userId) {
+      try {
+        const stored = localStorage.getItem(`hsbc_payees_${userId}`);
+        if (stored) {
+          const parsed = JSON.parse(stored) as PayeeContact[];
+          if (Array.isArray(parsed)) {
+            const baseIds = new Set(base.map((p) => p.id));
+            return [...base, ...parsed.filter((p) => !baseIds.has(p.id))];
+          }
+        }
+      } catch {
+        // ignore storage errors
+      }
+    }
+    return base;
+  };
+
+  // FLOW A: PEOPLE & ACCOUNTS
+  const [payees, setPayees] = useState<PayeeContact[]>(() => getInitialPayees(userAccount?.id));
+
+  useEffect(() => {
+    setPayees(getInitialPayees(userAccount?.id));
+  }, [userAccount?.id]);
+
   const [showAddModal, setShowAddModal] = useState(false);
   const [payeeName, setPayeeName] = useState('');
   const [payeeIdentifier, setPayeeIdentifier] = useState('');
@@ -163,7 +187,17 @@ export const Screen3PeopleBills: React.FC = () => {
       avatarBg: 'bg-slate-100 text-black',
     };
 
-    setPayees((prev) => [...prev, newPayee]);
+    setPayees((prev) => {
+      const next = [...prev, newPayee];
+      if (typeof window !== 'undefined' && window.localStorage && userAccount?.id) {
+        try {
+          localStorage.setItem(`hsbc_payees_${userAccount.id}`, JSON.stringify(next));
+        } catch {
+          // ignore
+        }
+      }
+      return next;
+    });
     setPayeeName('');
     setPayeeIdentifier('');
     setPayeeBank('');
@@ -326,13 +360,17 @@ export const Screen3PeopleBills: React.FC = () => {
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-4 gap-y-3.5 gap-x-2">
+              <div className={`grid ${payees.length <= 3 ? 'grid-cols-3' : 'grid-cols-4'} gap-y-3.5 gap-x-2`}>
                 {payees.map((contact) => (
                   <button
                     key={contact.id}
                     onClick={() =>
                       navigate('/transfer', {
-                        state: { payeeName: contact.name, accNo: contact.accNumber },
+                        state: {
+                          payeeName: contact.name,
+                          accNo: contact.accNumber,
+                          ifsc: contact.ifsc,
+                        },
                       })
                     }
                     className="flex flex-col items-center group cursor-pointer text-center"
@@ -341,10 +379,10 @@ export const Screen3PeopleBills: React.FC = () => {
                     <div className="w-12 h-12 rounded-full flex items-center justify-center font-bold text-xs shadow-xs transition-transform group-hover:scale-105 group-active:scale-95 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700">
                       {contact.initials}
                     </div>
-                    <span className="text-[10px] font-bold text-slate-800 dark:text-slate-100 mt-1.5 leading-tight line-clamp-2 max-w-[72px] text-center" title={contact.name}>
+                    <span className="text-[10px] font-bold text-slate-800 dark:text-slate-100 mt-1.5 leading-tight line-clamp-2 max-w-[88px] text-center" title={contact.name}>
                       {contact.name.replace(/ Pvt Ltd| Ltd| Solutions| Systems/gi, '')}
                     </span>
-                    <span className="text-[9px] text-slate-400 dark:text-slate-500 font-medium truncate max-w-[70px]">
+                    <span className="text-[9px] text-slate-400 dark:text-slate-500 font-medium truncate max-w-[80px]">
                       {contact.bank.replace(/ Bank Ltd| Bank/gi, '')}
                     </span>
                   </button>

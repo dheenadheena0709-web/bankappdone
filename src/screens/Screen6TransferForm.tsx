@@ -90,7 +90,7 @@ export const Screen6TransferForm: React.FC = () => {
   const balance = userAccount.balance;
 
   // Route state if navigated from Contacts
-  const stateData = location.state as { payeeName?: string; accNo?: string } | null;
+  const stateData = location.state as { payeeName?: string; accNo?: string; ifsc?: string } | null;
 
   // Step state: 'form' | 'confirm' | 'pin' | 'processing' | 'failed'
   const [step, setStep] = useState<'form' | 'confirm' | 'pin' | 'processing' | 'failed'>('form');
@@ -108,7 +108,7 @@ export const Screen6TransferForm: React.FC = () => {
   const [beneficiaryName, setBeneficiaryName] = useState(!isUpiInState ? (stateData?.payeeName || '') : '');
   const [accountNumber, setAccountNumber] = useState(!isUpiInState ? (stateData?.accNo?.replace(/\D/g, '') || '') : '');
   const [confirmAccountNumber, setConfirmAccountNumber] = useState(!isUpiInState ? (stateData?.accNo?.replace(/\D/g, '') || '') : '');
-  const [ifscCode, setIfscCode] = useState('');
+  const [ifscCode, setIfscCode] = useState(!isUpiInState ? (stateData?.ifsc || '') : '');
   const [bankName, setBankName] = useState('');
   const [accountType] = useState<'Savings'>('Savings');
   const [transferMode, setTransferMode] = useState<'IMPS' | 'NEFT'>('IMPS');

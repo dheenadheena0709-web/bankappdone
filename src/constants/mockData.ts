@@ -27,6 +27,7 @@ export interface PayeeContact {
   name: string;
   bank: string;
   accNumber: string;
+  ifsc?: string;
   color: string;
   avatarBg: string;
 }
@@ -713,6 +714,30 @@ export const RAJA_GOPAL_TRANSACTIONS: Transaction[] = [
     category: 'Acc Opening Deposit',
     type: 'credit',
     amountText: '25,000.00'
+  }
+];
+
+// Payees sourced directly from Raja Gopal's transaction history
+export const RAJA_GOPAL_PAYEES: PayeeContact[] = [
+  {
+    id: 'payee-aswanth-kumar',
+    initials: 'AK',
+    name: 'Aswanth Kumar',
+    bank: 'ICICI Bank Ltd',
+    accNumber: '001101548921',
+    ifsc: 'ICIC0000084',
+    color: '#E30613',
+    avatarBg: 'bg-red-50 text-[#E30613]'
+  },
+  {
+    id: 'payee-mithun-chakaravarthi',
+    initials: 'MC',
+    name: 'Mithun Chakaravarthi',
+    bank: 'HDFC Bank Ltd',
+    accNumber: '50100394812045',
+    ifsc: 'HDFC0000281',
+    color: '#2563EB',
+    avatarBg: 'bg-blue-50 text-blue-600'
   }
 ];
 
