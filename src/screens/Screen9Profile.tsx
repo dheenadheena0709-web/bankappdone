@@ -310,7 +310,7 @@ export const Screen9Profile: React.FC = () => {
                 <div className="py-1.5">
                   <span className="text-slate-500 dark:text-slate-400 block text-[11px]">Communication Address</span>
                   <strong className="text-slate-900 dark:text-slate-100 text-[11px] font-normal leading-relaxed block mt-0.5">
-                    {userAccount.address || '14, Cross Cut Road, Gandhipuram, Coimbatore, Tamil Nadu 641012'}
+                    {userAccount.address || '20/15a,North st,Koneripatti,Rasipuram,Namakkal dt, Tamilnadu, 637408'}
                   </strong>
                 </div>
               </div>
@@ -368,7 +368,7 @@ export const Screen9Profile: React.FC = () => {
                 <div className="py-1.5">
                   <span className="text-slate-500 dark:text-slate-400 block text-[11px]">Residential Address</span>
                   <strong className="text-slate-900 dark:text-slate-100 text-[11px] font-normal leading-relaxed block mt-0.5">
-                    {userAccount.address || '14, Cross Cut Road, Gandhipuram, Coimbatore, Tamil Nadu 641012'}
+                    {userAccount.address || '20/15a,North st,Koneripatti,Rasipuram,Namakkal dt, Tamilnadu, 637408'}
                   </strong>
                 </div>
               </div>
@@ -794,7 +794,7 @@ export const Screen9Profile: React.FC = () => {
                     <div className="py-1.5">
                       <span className="text-slate-500 dark:text-slate-400 block text-[11px]">Communication Address</span>
                       <strong className="text-black dark:text-white text-[11px] font-normal leading-relaxed block mt-0.5">
-                        {userAccount.address || '14, Cross Cut Road, Gandhipuram, Coimbatore, Tamil Nadu 641012'}
+                        {userAccount.address || '20/15a,North st,Koneripatti,Rasipuram,Namakkal dt, Tamilnadu, 637408'}
                       </strong>
                     </div>
                   </>
@@ -813,7 +813,7 @@ export const Screen9Profile: React.FC = () => {
                     <div className="py-1.5">
                       <span className="text-slate-500 dark:text-slate-400 block text-[11px]">Residential Address</span>
                       <strong className="text-black dark:text-white text-[11px] font-normal leading-relaxed block mt-0.5">
-                        {userAccount.address || '14, Cross Cut Road, Gandhipuram, Coimbatore, Tamil Nadu 641012'}
+                        {userAccount.address || '20/15a,North st,Koneripatti,Rasipuram,Namakkal dt, Tamilnadu, 637408'}
                       </strong>
                     </div>
                   </>

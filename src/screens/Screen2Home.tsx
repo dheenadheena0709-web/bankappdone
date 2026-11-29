@@ -715,7 +715,9 @@ export const Screen2Home: React.FC = () => {
                 </div>
                 {selectedTx.bankName && (
                   <div className="pt-1.5 flex justify-between">
-                    <span className="text-slate-500 dark:text-slate-400">Remitter Bank</span>
+                    <span className="text-slate-500 dark:text-slate-400">
+                      {selectedTx.withdrawal ? 'Beneficiary Bank' : 'Remitter Bank'}
+                    </span>
                     <strong className="text-slate-900 dark:text-slate-100 font-bold">{selectedTx.bankName}</strong>
                   </div>
                 )}

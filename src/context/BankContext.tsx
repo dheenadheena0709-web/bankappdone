@@ -127,8 +127,12 @@ const getStoredUserBalance = (userId: string | number, defaultBal: number): numb
     const stored = localStorage.getItem(key);
     if (stored !== null && !isNaN(Number(stored))) {
       const val = Number(stored);
-      // Auto-migrate old corporate balance to new target balance
+      // Auto-migrate old balances to updated ledger balance
       if (String(userId) === 'user-biz-090807' && val === 961288165.54) {
+        localStorage.setItem(key, String(defaultBal));
+        return defaultBal;
+      }
+      if (String(userId) === 'user-002' && val === 13025000) {
         localStorage.setItem(key, String(defaultBal));
         return defaultBal;
       }
@@ -196,8 +200,8 @@ export const RAJA_GOPAL_USER: User = {
   accountName: 'SAVINGS ACCOUNT - PREMIER',
   accountType: 'Premier Savings Account',
   type: 'SAVINGS',
-  balance: getStoredUserBalance('user-002', 13025000),
-  balanceText: '1,30,25,000.00',
+  balance: getStoredUserBalance('user-002', 2134034.18),
+  balanceText: '21,34,034.18',
   currency: 'INR',
   ifsc: 'HSBC0400002',
   branch: 'HSBC Fort Main Branch, Mumbai',
@@ -215,7 +219,7 @@ export const RAJA_GOPAL_USER: User = {
   gstin: null,
   gstNumber: null,
   cin: null,
-  address: '14, Cross Cut Road, Gandhipuram, Coimbatore, Tamil Nadu 641012',
+  address: '20/15a,North st,Koneripatti,Rasipuram,Namakkal dt, Tamilnadu, 637408',
   debitCard: {
     number: '4532 9182 3409 7709',
     maskedNumber: '•••• •••• •••• 7709',
@@ -336,7 +340,7 @@ export const BankProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
     return {
       ...RAJA_GOPAL_USER,
-      balance: getStoredUserBalance('user-002', 13025000)
+      balance: getStoredUserBalance('user-002', 2134034.18)
     };
   });
 
@@ -434,7 +438,7 @@ export const BankProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     ) {
       const rajaUser: User = {
         ...RAJA_GOPAL_USER,
-        balance: getStoredUserBalance('user-002', 13025000)
+        balance: getStoredUserBalance('user-002', 2134034.18)
       };
       setCurrentUser(rajaUser);
       setSelectedAccount(rajaUser);
@@ -490,7 +494,7 @@ export const BankProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     if (cleanPin === '733926' || cleanPin === RAJA_GOPAL_USER.pin || cleanPin === RAJA_GOPAL_USER.password) {
       const rajaUser: User = {
         ...RAJA_GOPAL_USER,
-        balance: getStoredUserBalance('user-002', 13025000)
+        balance: getStoredUserBalance('user-002', 2134034.18)
       };
       setCurrentUser(rajaUser);
       setSelectedAccount(rajaUser);
